@@ -1,0 +1,18 @@
+require("full-border"):setup()
+-- Superfile-style hints in the bottom status line
+Status:children_add(function()
+    return ui.Line {
+        ui.Span(" y "),
+        ui.Span("COPY"):fg("green"),
+        ui.Span("  x "),
+        ui.Span("CUT"):fg("yellow"),
+        ui.Span("  p "),
+        ui.Span("PASTE"):fg("cyan"),
+        ui.Span("  r "),
+        ui.Span("RENAME"):fg("magenta"),
+        ui.Span("  d "),
+        ui.Span("TRASH"):fg("red"),
+        ui.Span("  ? "),
+        ui.Span("HELP"):fg("white"),
+    }
+end, 500, Status.LEFT)

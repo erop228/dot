@@ -1,0 +1,35 @@
+[mgr]
+prepend_keymap = [
+	# Vim navigation
+	{ on = "j", run = "arrow 1", desc = "Down" },
+	{ on = "k", run = "arrow -1", desc = "Up" },
+	{ on = "h", run = "leave", desc = "Parent directory" },
+	{ on = "l", run = "enter", desc = "Open directory or file" },
+
+	# Selection / bulk operations
+	{ on = "v", run = "visual_mode", desc = "Selection mode" },
+	{ on = "<Space>", run = "toggle", desc = "Select file" },
+	{ on = "A", run = "toggle_all", desc = "Select all" },
+	{ on = "y", run = "yank", desc = "Copy selected files" },
+	{ on = "x", run = "yank --cut", desc = "Cut selected files" },
+	{ on = "p", run = "paste", desc = "Paste files" },
+	{ on = "d", run = "remove", desc = "Move to trash" },
+	{ on = "D", run = "remove --permanently", desc = "Delete permanently" },
+
+	# File operations
+	{ on = "a", run = "create", desc = "Create file or directory" },
+	{ on = "r", run = "rename --cursor=before_ext", desc = "Rename" },
+	{ on = ".", run = "hidden toggle", desc = "Toggle hidden files" },
+
+	# Tabs
+	{ on = "n", run = "tab_create --current", desc = "New tab" },
+	{ on = "w", run = "close", desc = "Close tab" },
+	{ on = "<Tab>", run = "tab_switch 1 --relative", desc = "Next tab" },
+	{ on = "<S-Tab>", run = "tab_switch -1 --relative", desc = "Previous tab" },
+
+	# Search and help
+	{ on = "/", run = "find --smart", desc = "Find file" },
+	{ on = "?", run = "help", desc = "Show keybindings" },
+	{ on = "q", run = "quit", desc = "Quit" },
+	{ on = "T", run = "plugin toggle-pane max-preview", desc = "Toggle large preview" },
+]
