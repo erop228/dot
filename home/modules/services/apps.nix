@@ -7,6 +7,7 @@
     fish
     kitty
     neovim
+    noctalia
     swayidle
     swaynotificationcenter
     swww
