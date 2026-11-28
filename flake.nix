@@ -1,24 +1,18 @@
 {
-  description = "Раздельная конфигурация NixOS и Home Manager (Niri + Noctalia)";
+  description = "NixOS and Home Manager configuration";
 
   inputs = {
     nixpkgs.url = "github:NixOS/nixpkgs/nixos-unstable";
+
     home-manager = {
       url = "github:nix-community/home-manager";
       inputs.nixpkgs.follows = "nixpkgs";
     };
-    # Noctalia как flake-инпут (если проект поддерживает flake)
-    # Если нет — замените на прямой url или удалите и используйте пакет из nixpkgs
-    noctalia = {
-      url = "github:noctalia-dev/noctalia";
-      inputs.nixpkgs.follows = "nixpkgs";
-    };
   };
 
-  outputs = { self, nixpkgs, home-manager, noctalia, ... }@inputs:
+  outputs = { self, nixpkgs, home-manager, ... }@inputs:
     let
       system = "x86_64-linux";
-      pkgs = nixpkgs.legacyPackages.${system};
       hostname = "erop";
       username = "erop";
     in
@@ -26,6 +20,7 @@
       nixosConfigurations.${hostname} = nixpkgs.lib.nixosSystem {
         inherit system;
         specialArgs = { inherit inputs; };
+
         modules = [
           ./system/configuration.nix
           ./system/hardware-configuration.nix
