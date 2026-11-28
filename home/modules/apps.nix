@@ -4,14 +4,12 @@
   home.packages = with pkgs; [
     brightnessctl
     cliphist
-    fish
-    kitty
     neovim
     noctalia
     swayidle
     swaynotificationcenter
-    swww
+    awww
+    xwayland-satellite
     wl-clipboard
-    yazi
   ];
 }

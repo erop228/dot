@@ -11,6 +11,7 @@
     ./modules/services/wayland.nix
     ./modules/services/networking.nix
     ./modules/services/printing.nix
+    ./modules/services/sddm.nix
   ];
 
   networking.hostName = "erop";

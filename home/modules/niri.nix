@@ -1,7 +1,7 @@
 { config, pkgs, ... }:
 
 {
-  xdg.dataFile."wallpapers/sky-anime.jpg".source = ../../../assets/wallpapers/sky-anime.jpg;
+  xdg.dataFile."wallpapers/sky-anime.jpg".source = ../../assets/wallpapers/sky-anime.jpg;
 
   xdg.configFile."niri/config.kdl".text = ''
     prefer-no-csd
@@ -84,15 +84,11 @@
     }
 
     spawn-at-startup "noctalia"
-    spawn-sh-at-startup "swww-daemon && swww img ~/.local/share/wallpapers/sky-anime.jpg --transition-type fade"
+    spawn-sh-at-startup "awww-daemon & until awww query >/dev/null 2>&1; do sleep 0.1; done; awww img ~/.local/share/wallpapers/sky-anime.jpg --transition-type simple"
     spawn-sh-at-startup "wl-paste --watch cliphist store &"
     spawn-at-startup "dbus-update-activation-environment" "--systemd" "WAYLAND_DISPLAY" "XDG_CURRENT_DESKTOP"
     spawn-at-startup "xwayland-satellite" ":"
-    spawn-at-startup "flatpak" "run" "app.zen_browser.zen"
-
-    xwayland-satellite {
-      path "/home/erop/Приложения/xwayland-satellite/target/release/xwayland-satellite"
-    }
+    spawn-at-startup "zen-beta"
 
     hotkey-overlay {
     }
@@ -132,6 +128,7 @@
     binds {
       Mod+Shift+Slash { show-hotkey-overlay; }
       Mod+Return hotkey-overlay-title="Open a Terminal: kitty" { spawn "kitty"; }
+      Mod+Q repeat=false { close-window; }
       Mod+D { spawn "noctalia" "msg" "panel-toggle" "launcher"; }
       Mod+Escape { spawn "noctalia" "msg" "panel-toggle" "control-center"; }
       Super+Alt+K { spawn "noctalia" "msg" "session" "lock"; }
