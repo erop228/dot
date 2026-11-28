@@ -1,6 +1,8 @@
 { config, pkgs, ... }:
 
 {
+  xdg.dataFile."wallpapers/sky-anime.jpg".source = ../../../assets/wallpapers/sky-anime.jpg;
+
   xdg.configFile."niri/config.kdl".text = ''
     prefer-no-csd
 
@@ -82,6 +84,7 @@
     }
 
     spawn-at-startup "noctalia"
+    spawn-sh-at-startup "swww-daemon && swww img ~/.local/share/wallpapers/sky-anime.jpg --transition-type fade"
     spawn-sh-at-startup "wl-paste --watch cliphist store &"
     spawn-at-startup "dbus-update-activation-environment" "--systemd" "WAYLAND_DISPLAY" "XDG_CURRENT_DESKTOP"
     spawn-at-startup "xwayland-satellite" ":"

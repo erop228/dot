@@ -23,9 +23,6 @@
 
         modules = [
           ./system/configuration.nix
-          ./system/hardware-configuration.nix
-          ./system/modules/desktop.nix
-          ./system/modules/networking.nix
 
           home-manager.nixosModules.home-manager
           {

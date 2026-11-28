@@ -9,6 +9,7 @@
     neovim
     swayidle
     swaynotificationcenter
+    swww
     wl-clipboard
     yazi
   ];

@@ -7,24 +7,31 @@
 ```text
 .
 ├── flake.nix
+├── assets/
+│   └── wallpapers/
+├── configs/
+│   ├── kitty/
+│   ├── niri/
+│   ├── noctalia/
+│   ├── superfile/
+│   ├── swaync/
+│   └── yazi/
 ├── system/
 │   ├── configuration.nix
 │   ├── hardware-configuration.nix
 │   └── modules/
-│       ├── desktop.nix
-│       └── networking.nix
+│       ├── audio/
+│       ├── boot/
+│       ├── desktop/
+│       ├── locale/
+│       ├── services/
+│       └── users/
 └── home/
     ├── home.nix
     └── modules/
-        ├── apps.nix
-        ├── git.nix
-        ├── kitty.nix
-        ├── niri.nix
-        ├── noctalia.nix
-        ├── shell.nix
-        ├── superfile.nix
-        ├── swaync.nix
-        └── yazi.nix
+        ├── desktop/
+        ├── services/
+        └── terminal/
 ```
 
 ## Требования
