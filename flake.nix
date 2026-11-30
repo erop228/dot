@@ -16,6 +16,11 @@
         home-manager.follows = "home-manager";
       };
     };
+
+    noctalia-plugins = {
+      url = "github:AndrewDemsDS/noctalia-plugins";
+      flake = false;
+    };
   };
 
   outputs = { self, nixpkgs, home-manager, ... }@inputs:
