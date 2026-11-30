@@ -42,6 +42,14 @@
               enable = true;
               tunMode = true;
               owner = "erop";
+              package = flclash-nix.packages.${system}.default.overrideAttrs (oldAttrs: {
+                nativeBuildInputs = (oldAttrs.nativeBuildInputs or []) ++ [ pkgs.makeWrapper ];
+                postFixup = (oldAttrs.postFixup or "") + ''
+                  wrapProgram $out/bin/FlClash \
+                    --set GDK_BACKEND x11 \
+                    --set FLCLASH_ACCEPT_DISCLAIMER 1
+                '';
+              });
             };
           }
 
