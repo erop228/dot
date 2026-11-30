@@ -23,7 +23,7 @@
     };
   };
 
-  outputs = { self, nixpkgs, home-manager, ... }@inputs:
+  outputs = { self, nixpkgs, home-manager, flclash-nix, zen-browser, ... }@inputs:
     let
       system = "x86_64-linux";
       hostname = "erop";
