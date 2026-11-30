@@ -17,9 +17,9 @@
       };
     };
 
-    noctalia-plugins = {
-      url = "github:AndrewDemsDS/noctalia-plugins";
-      flake = false;
+    flclash-nix = {
+      url = "github:YeFaDa/flclash-nix";
+      inputs.nixpkgs.follows = "nixpkgs";
     };
   };
 
@@ -36,6 +36,14 @@
 
         modules = [
           ./system/configuration.nix
+          flclash-nix.nixosModules.default
+          {
+            programs.flclash = {
+              enable = true;
+              tunMode = true;
+              owner = "erop";
+            };
+          }
 
           home-manager.nixosModules.home-manager
           {

@@ -1,18 +1,6 @@
-{ config, inputs, pkgs, ... }:
+{ config, pkgs, ... }:
 
 {
-  xdg.configFile."noctalia/config.toml".text = ''
-    [plugins]
-    enabled = ["andrewdems/vpn-manager"]
-    auto_update = "none"
-
-    [[plugins.source]]
-    name = "andrewdems"
-    kind = "path"
-    location = "${inputs.noctalia-plugins}"
-    enabled = true
-  '';
-
   xdg.configFile."noctalia/palettes/sky-anime-mc.json".text = builtins.toJSON {
     dark = {
       mPrimary = "#79d7c1";
