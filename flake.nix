@@ -26,6 +26,7 @@
   outputs = { self, nixpkgs, home-manager, flclash-nix, zen-browser, ... }@inputs:
     let
       system = "x86_64-linux";
+      pkgs = nixpkgs.legacyPackages.${system};
       hostname = "erop";
       username = "erop";
     in
