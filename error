@@ -1,0 +1,11 @@
+build.nixos-rebuild' --no-link' returned non-zero exit status 1.
+erop@erop ~/dot (main) [1]> sudo nixos-rebuild switch --flake .#erop
+warning: Git tree '/home/erop/dot' is dirty
+error: undefined variable 'pkgs'
+       at /home/erop/dot/flake.nix:46:77:
+           45|               package = flclash-nix.packages.${system}.default.overrideAttrs (oldAttrs: {
+           46|                 nativeBuildInputs = (oldAttrs.nativeBuildInputs or []) ++ [ pkgs.makeWrapper ];
+             |                                                                             ^
+           47|                 postFixup = (oldAttrs.postFixup or "") + ''
+Command 'nix --extra-experimental-features 'nix-command flakes' build --print-out-paths '.#nixosConfigurations."erop".config.system.build.nixos-rebuild' --no-link' returned non-zero exit status 1.
+erop@erop ~/dot (main) [1]> 
